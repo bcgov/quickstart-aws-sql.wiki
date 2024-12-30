@@ -91,13 +91,37 @@
       "Effect": "Allow",
       "Action": ["secretsmanager:*"],
       "Resource": "*"
+    },
+    {
+      "Sid": "CloudWatchLogs",
+      "Effect": "Allow",
+      "Action": ["logs:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "WAF",
+      "Effect": "Allow",
+      "Action": ["wafv2:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ELB",
+      "Effect": "Allow",
+      "Action": ["elasticloadbalancing:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AppAutoScaling",
+      "Effect": "Allow",
+      "Action": ["application-autoscaling:*"],
+      "Resource": "*"
     }
+    
   ]
 }
 ```
-4. Then create a role and attach the policy you created above.
-5. The most important part is to create the Trust Relationships between github repository and the role, so gha can run terraform and deploy.
-6. Paste the below snippet to trust relationships of the role created in previous step. Please update the account number(<account_number>) field with yours and github repo(<repo_name> ex: bcgov/quickstart-aws-containers) accordingly.
+4. Then create a role by clicking `create role` button and then selecting (custom trust policy radio button).
+5. Paste the below JSON after making modifications to set trust relationships of the role with your github repo(<repo_name> ex: bcgov/quickstart-aws-containers) .
 
 ```json
 {
@@ -122,6 +146,8 @@
     ]
 }
 ```
+6. Click on Next button, then add the policies after searching for it and then enabling it by checking the checkbox.
+7. Finally give a role name for ex: `GHA_CI_CD` and then click on `create role` button.
 7. After the role is created copy the ARN, it would be like `arn:aws:iam::<account_number>:role/<role_name>` , `role_name` is what was created on step 4.
 8. Paste this value into github secrets, repository secret or environment secret based on your needs. The key to use is `AWS_DEPLOY_ROLE_ARN`
 9. After this the github action workflows would be able to deploy the stack to AWS.
