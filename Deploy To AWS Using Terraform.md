@@ -150,4 +150,5 @@
 7. Finally give a role name for ex: `GHA_CI_CD` and then click on `create role` button.
 7. After the role is created copy the ARN, it would be like `arn:aws:iam::<account_number>:role/<role_name>` , `role_name` is what was created on step 4.
 8. Paste this value into github secrets, repository secret or environment secret based on your needs. The key to use is `AWS_DEPLOY_ROLE_ARN`
-9. After this the github action workflows would be able to deploy the stack to AWS.
+9. Paste the license plate value( 6 alphanumeric characters ex: `ab9okj`) without the env as a repository secret. The Key to use is `AWS_LICENSE_PLATE`
+10. After this the github action workflows would be able to deploy the stack to AWS.
